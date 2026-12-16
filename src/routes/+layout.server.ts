@@ -2,6 +2,11 @@ import type { LayoutServerLoad } from "./$types";
 import client from "../sanity";
 
 export const load: LayoutServerLoad = async ({ url }) => {
+  // Remove this branch to restore the magazine homepage.
+  if (url.pathname === "/") {
+    return { pathname: url.pathname, tilling: true, pages: [], categories: [] };
+  }
+
   const [pages, categories] = await Promise.all([
     client.fetch(`
       *[_type == "page" && includeInNav == true] | order(_createdAt asc) {

@@ -1,5 +1,6 @@
 <script lang="ts">
   import "./styles.css";
+  import Tilling from "$lib/display/Tilling.svelte";
   import Header from "$lib/nav/Header.svelte";
   import Footer from "$lib/nav/Footer.svelte";
   import PageTransition from "$lib/helpers/PageTransition.svelte";
@@ -24,19 +25,23 @@
   <meta name="theme-color" content="#ffffff" />
 </svelte:head>
 
-<Header {pages}></Header>
+{#if data.tilling}
+  <Tilling />
+{:else}
+  <Header {pages}></Header>
 
-<div class="app">
-  <main>
-    <PageTransition pathname={data.pathname}>
-      <slot />
-    </PageTransition>
-  </main>
-</div>
+  <div class="app">
+    <main>
+      <PageTransition pathname={data.pathname}>
+        <slot />
+      </PageTransition>
+    </main>
+  </div>
 
-<Footer {pages} />
+  <Footer {pages} />
 
-<BackToTop />
+  <BackToTop />
+{/if}
 
 <style>
   .app {

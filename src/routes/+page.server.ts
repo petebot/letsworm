@@ -44,7 +44,8 @@ const LATEST_ISSUE_QUERY = `*[_type == "issue" && published == true] | order(iss
   }
 }`;
 
-export const load: PageServerLoad = async () => {
+export const load: PageServerLoad = async ({ parent }) => {
+  if ((await parent()).tilling) return { data: [], issue: null };
   const data = await fetchAllPosts();
   const issue = await client.fetch(LATEST_ISSUE_QUERY);
   return { data, issue };
