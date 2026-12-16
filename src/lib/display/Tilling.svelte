@@ -23,7 +23,7 @@
   }
 
   .logo {
-    width: clamp(8rem, 21vmin, 13rem);
+    width: min(57vw, 38svh, 21rem);
   }
 
   .worm {
