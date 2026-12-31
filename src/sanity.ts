@@ -3,14 +3,13 @@ import type { ClientConfig } from '@sanity/client';
 import imageUrlBuilder from '@sanity/image-url';
 import type { SanityImageSource } from '@sanity/image-url/lib/types/types';
 
+// This client ships to browsers. Read published content anonymously and keep draft access server-side.
 const config: ClientConfig = {
-  projectId: import.meta.env.VITE_SANITY_PROJECT_ID, // Access the environment variable
-  dataset: import.meta.env.VITE_SANITY_DATASET, // Access the environment variable
-  apiVersion: import.meta.env.VITE_SANITY_API_VERSION, // Use the latest API version
-  token: import.meta.env.VITE_SANITY_TOKEN, // Your API token
-  ignoreBrowserTokenWarning: true,
-  useCdn: true, // `false` if you want to ensure fresh data
-  perspective: 'published', // 'raw' | 'previewDrafts' | 'published'
+  projectId: import.meta.env.VITE_SANITY_PROJECT_ID,
+  dataset: import.meta.env.VITE_SANITY_DATASET,
+  apiVersion: import.meta.env.VITE_SANITY_API_VERSION,
+  useCdn: true,
+  perspective: 'published',
 };
 
 const client = createClient(config);
